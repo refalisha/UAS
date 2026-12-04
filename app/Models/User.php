@@ -46,4 +46,11 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+// Satu user punya banyak kunjungan
+public function kunjungan()
+{
+return $this->hasMany(Kunjungan::class);
+}
+
 }
