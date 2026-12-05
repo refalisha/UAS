@@ -5,7 +5,16 @@
 @section('content')
     @include('admin._alert')
 
-    <div class="d-flex justify-content-end mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <!-- Form cari memakai GET, jadi tidak perlu csrf -->
+        <form action="{{ route('admin.kunjungan.index') }}" method="GET" class="d-flex gap-2">
+            <input type="text" name="q" value="{{ request('q') }}"
+                   class="form-control" placeholder="Cari nama member...">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-search"></i> Cari
+            </button>
+        </form>
+
         <a href="{{ route('admin.kunjungan.create') }}" class="btn btn-primary">
             <i class="fas fa-plus"></i> Tambah Kunjungan
         </a>
@@ -29,7 +38,7 @@
                     <tbody>
                         @forelse ($kunjungan as $item)
                             <tr>
-                                <td>{{ $loop->iteration }}</td>
+                                <td>{{ $kunjungan->firstItem() + $loop->index }}</td>                                
                                 <td>{{ $item->tanggal->format('d-m-Y') }}</td>
                                 <td>{{ $item->user->name }}</td>
                                 <td>{{ $item->layanan }}</td>
@@ -65,6 +74,11 @@
                         @endforelse
                     </tbody>
                 </table>
+            </div>
+
+            <!-- Tombol halaman 1, 2, 3 -->
+            <div class="mt-3 d-flex justify-content-center">
+                {{ $kunjungan->links() }}
             </div>
         </div>
     </div>

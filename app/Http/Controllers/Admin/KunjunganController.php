@@ -10,14 +10,19 @@ use Illuminate\Support\Facades\Storage;
 
 class KunjunganController extends Controller
 {
-     // Menampilkan daftar kunjungan (terbaru di atas)
-    public function index()
+    // Menampilkan daftar kunjungan terbaru di atas bisa dicari berdasarkan nama member
+    public function index(Request $request)
     {
-        $kunjungan = Kunjungan::with('user')->latest('tanggal')->get();
+        $kunjungan = Kunjungan::with('user')
+            ->when($request->q, fn ($query, $cari) => $query->whereHas(
+                'user', fn ($member) => $member->where('name', 'like', "%{$cari}%") // kalau ada kata cari, ambil kunjungan yang nama membernya mengandung kata itu
+            )) 
+            ->latest('tanggal') // terbaru di atas
+            ->paginate(5) // 5 data per halaman
+            ->withQueryString(); // kata cari tetap terbawa saat pindah halaman
 
         return view('admin.kunjungan.index', compact('kunjungan'));
     }
-
     // Menampilkan form tambah
     public function create()
     {
