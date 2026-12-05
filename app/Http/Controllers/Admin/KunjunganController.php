@@ -6,6 +6,7 @@ use App\Models\Kunjungan;
 use App\Models\User;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class KunjunganController extends Controller
 {
@@ -30,6 +31,10 @@ class KunjunganController extends Controller
     {
         $data = $this->validasi($request); // cek isian dulu, kalau salah otomatis kembali ke form
 
+        if ($request->hasFile('foto')) { // kalau admin memilih foto
+            $data['foto'] = $request->file('foto')->store('kunjungan', 'public'); // simpan ke storage/app/public/kunjungan
+        }
+
         Kunjungan::create($data); // simpan ke tabel kunjungan
 
         return redirect()->route('admin.kunjungan.index')
@@ -47,6 +52,11 @@ class KunjunganController extends Controller
     public function update(Request $request, Kunjungan $kunjungan)
     {
         $data = $this->validasi($request); // pakai ulang aturan validasi yang sama
+        if ($request->hasFile('foto')) { // kalau admin memilih foto baru
+            $this->hapusFoto($kunjungan); // buang foto lama dulu
+            $data['foto'] = $request->file('foto')->store('kunjungan', 'public'); // simpan foto baru
+        }
+
         $kunjungan->update($data); // ubah data di tabel
         return redirect()->route('admin.kunjungan.index')
             ->with('success', 'Data kunjungan berhasil diperbarui.');
@@ -55,6 +65,7 @@ class KunjunganController extends Controller
     // Menghapus data
     public function destroy(Kunjungan $kunjungan)
     {
+        $this->hapusFoto($kunjungan); // hapus file fotonya juga
         $kunjungan->delete(); // hapus dari tabel
         return redirect()->route('admin.kunjungan.index')
             ->with('success', 'Data kunjungan berhasil dihapus.');
@@ -63,11 +74,12 @@ class KunjunganController extends Controller
         // Aturan validasi, dipakai bersama oleh store() dan update()
     private function validasi(Request $request): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'user_id' => 'required|exists:users,id',
             'tanggal' => 'required|date',
             'layanan' => 'required|string|max:255',
             'biaya' => 'required|integer|min:0',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:2048', // boleh kosong, harus gambar JPG/PNG, maks 2 MB
             'catatan' => 'nullable|string',
         ], [
             'required' => ':attribute wajib diisi.',
@@ -77,12 +89,27 @@ class KunjunganController extends Controller
             'max' => ':attribute melebihi batas yang diizinkan.',
             'min' => ':attribute tidak boleh kurang dari 0.',
             'exists' => 'Member yang dipilih tidak valid.',
+            'image' => ':attribute harus berupa gambar.',
+            'mimes' => ':attribute harus berformat JPG atau PNG.',
         ], [
             'user_id' => 'Member',
             'tanggal' => 'Tanggal',
             'layanan' => 'Layanan',
             'biaya' => 'Biaya',
+            'foto' => 'Foto mobil',
             'catatan' => 'Catatan',
         ]);
+
+        unset($data['foto']); // file foto diproses terpisah di store() dan update()
+        return $data;
     }
+
+    // menghapus file foto dari storage kalau ada
+    private function hapusFoto(Kunjungan $kunjungan): void
+    {
+        if ($kunjungan->foto) {
+            Storage::disk('public')->delete($kunjungan->foto);
+        }
+    }
+
 }

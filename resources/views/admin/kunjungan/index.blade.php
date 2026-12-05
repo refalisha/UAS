@@ -34,7 +34,13 @@
                                 <td>{{ $item->user->name }}</td>
                                 <td>{{ $item->layanan }}</td>
                                 <td>Rp {{ number_format($item->biaya, 0, ',', '.') }}</td>
-                                <td>-</td>   <!-- foto ditampilkan   -->
+                                <td> 
+                                    @if ($item->foto)
+                                        <img src="{{ asset('storage/' . $item->foto) }}" alt="Foto mobil" width="80" class="rounded">
+                                    @else
+                                        -
+                                    @endif
+                                </td>   <!-- foto ditampilkan   -->
                                 <td>
                                     <div class="d-flex justify-content-center gap-2">
                                         <a href="{{ route('admin.kunjungan.edit', $item) }}" class="btn btn-warning btn-sm">

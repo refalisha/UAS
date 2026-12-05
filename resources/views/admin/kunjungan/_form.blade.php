@@ -48,6 +48,23 @@
         @enderror
     </div>
 
+    
+    <!-- Foto mobil (boleh kosong, JPG/PNG maks 2 MB) -->
+    <div class="col-md-6">
+        <label for="foto" class="form-label">Foto Mobil (opsional, JPG/PNG maks 2 MB)</label>
+        <input type="file" id="foto" name="foto" accept="image/png,image/jpeg"
+               class="form-control @error('foto') is-invalid @enderror">
+        @error('foto')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+
+    <!-- Saat edit tampilkan foto lama kalau ada  -->
+        @if ($kunjungan->foto)
+            <img src="{{ asset('storage/' . $kunjungan->foto) }}" alt="Foto mobil"
+                 class="img-thumbnail mt-2" style="max-height: 120px;">
+        @endif
+    </div>
+    
     <!-- Catatan dari bengkel (boleh kosong)  -->
     <div class="col-12">
         <label for="catatan" class="form-label">Catatan</label>
