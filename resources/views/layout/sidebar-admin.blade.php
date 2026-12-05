@@ -9,13 +9,13 @@
                             </a>
                             <a class="nav-link" href="#">
                                 <div class="sb-nav-link-icon"><i class="fas fa-car"></i></div>
-                                Data KUnjungan
+                                Data Kunjungan
                             </a>
                         </div>
                     </div>
                     <div class="sb-sidenav-footer">
                         <div class="small">Logged in as:</div>
-                        Admin
+                        {{ Auth::user()->name }}
                     </div>
                 </nav>
             </div>

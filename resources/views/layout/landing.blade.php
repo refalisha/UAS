@@ -27,6 +27,29 @@
                 </button>
                 <div class="collapse navbar-collapse" id="navbarResponsive">
                     <ul class="navbar-nav ms-auto">
+                        <!-- Tampilan sebelum login -->
+                        @guest
+                            <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="{{ route('login') }}">Login</a></li>
+                            <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="{{ route('register') }}">Daftar</a></li>
+                        @endguest
+
+                        <!-- Tampilan setelah login  -->
+                        @auth
+                            @if (Auth::user()->isAdmin())
+                                <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="{{ route('admin.dashboard') }}">Admin</a></li>
+                            @else
+                                <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="{{ route('user.beranda') }}">Beranda</a></li>
+                            @endif
+                            <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="{{ route('profile.edit') }}">Profil</a></li>
+                            <li class="nav-item mx-0 mx-lg-1">
+                                <!-- Logout wajib lewat form POST + csrf  -->
+                                <form action="{{ route('logout') }}" method="POST">
+                                    @csrf
+                                    <a class="nav-link py-3 px-0 px-lg-3 rounded" href="{{ route('logout') }}"
+                                       onclick="event.preventDefault(); this.closest('form').submit();">Logout</a>
+                                </form>
+                            </li>
+                        @endauth
                     </ul>
                 </div>
             </div>
