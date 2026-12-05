@@ -31,7 +31,9 @@ Route::middleware('auth')->group(function () {
 // member wajib login dan role member 
 Route::middleware(['auth', 'role:user'])->name('user.')->group(function () {
     Route::get('/beranda', [HomeController::class, 'beranda'])->name('beranda');
+    Route::post('/reservasi', [HomeController::class, 'simpanReservasi'])->name('reservasi.store');
 });
+
 //Admin wajib login dan role admin
 Route::prefix('admin')->name('admin.')->middleware(['auth','role:admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
