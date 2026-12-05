@@ -22,6 +22,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role', // role ini untuk membedakan user dan admin, sehingga bisa mengatur aksesnya bole kemana aja, disini untuk seeder bisa mengisi role
     ];
 
     /**
@@ -51,6 +52,12 @@ class User extends Authenticatable
 public function kunjungan()
 {
 return $this->hasMany(Kunjungan::class);
+}
+
+//mengecek apa user ini admin
+public function isAdmin():bool
+{
+    return $this->role === 'admin'; // jika role user ini admin maka return true, jika bukan maka return false
 }
 
 }
