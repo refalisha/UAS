@@ -47,7 +47,7 @@ class HomeController extends Controller
         Reservasi::create($data); // status otomatis "menunggu" (dari default di migration)
 
         return redirect()->route('user.beranda')
-            ->with('success', 'Reservasi terkirim. Tunggu konfirmasi dari bengkel.');
+            ->with('success', 'Reservasi terkirim. Sampai jumpa di bengkel.');
     }
 
 }

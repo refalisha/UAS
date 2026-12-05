@@ -7,9 +7,13 @@
                                 <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
                                 Dashboard
                             </a>
-                            <a class="nav-link {{ request()->routeIs('admin.kunjungan.*') ? 'active' : '' }}" href="{{ route('admin.kunjungan.index') }}">
+                            <a class="nav-link {{ request()->routeIs('admin.kunjungan.*') ? 'active' : '' }}" href="{{ route('admin.kunjungan.index')}}">
                                 <div class="sb-nav-link-icon"><i class="fas fa-car"></i></div>
                                 Data Kunjungan
+                            </a>
+                             <a class="nav-link {{ request()->routeIs('admin.reservasi.*') ? 'active' : '' }}" href="{{ route('admin.reservasi.index')}}">
+                                <div class="sb-nav-link-icon"><i class="fas fa-calendar-check"></i></div>
+                                Data Reservasi
                             </a>
                         </div>
                     </div>

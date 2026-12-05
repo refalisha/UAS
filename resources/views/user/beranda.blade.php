@@ -86,7 +86,6 @@
                                 <tr>
                                     <th>Tanggal</th>
                                     <th>Layanan</th>
-                                    <th>Status</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -94,13 +93,6 @@
                                     <tr>
                                         <td>{{ $item->tanggal->format('d-m-Y') }}</td>
                                         <td>{{ $item->layanan }}</td>
-                                        <td>
-                                            @if ($item->status == 'menunggu')
-                                                <span class="badge text-bg-warning">Menunggu</span>
-                                            @else
-                                                <span class="badge text-bg-success">Dikonfirmasi</span>
-                                            @endif
-                                        </td>
                                     </tr>
                                 @empty
                                     <tr>
