@@ -39,19 +39,25 @@ class KunjunganController extends Controller
     // Menampilkan form ubah
     public function edit(Kunjungan $kunjungan)
     {
-        // diisi nanti
+        $member = User::where('role', 'user')->orderBy('name')->get(); // daftar member untuk pilihan
+        return view('admin.kunjungan.edit', compact('member', 'kunjungan'));
     }
 
     // Menyimpan perubahan
     public function update(Request $request, Kunjungan $kunjungan)
     {
-        // diisi nanti
+        $data = $this->validasi($request); // pakai ulang aturan validasi yang sama
+        $kunjungan->update($data); // ubah data di tabel
+        return redirect()->route('admin.kunjungan.index')
+            ->with('success', 'Data kunjungan berhasil diperbarui.');
     }
 
     // Menghapus data
     public function destroy(Kunjungan $kunjungan)
     {
-        // diisi nanti
+        $kunjungan->delete(); // hapus dari tabel
+        return redirect()->route('admin.kunjungan.index')
+            ->with('success', 'Data kunjungan berhasil dihapus.');
     }
 
         // Aturan validasi, dipakai bersama oleh store() dan update()
