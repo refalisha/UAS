@@ -6,14 +6,20 @@ use Illuminate\Support\Facades\Route;
 // bukan bawaan 
 use App\Http\Controllers\Admin\DashboardController; // adar DashboardController bisa diakses di route web.php
 use App\Http\Controllers\HomeController; // agar HomeController bisa diakses di route web.php
+use Illuminate\Support\Facades\Auth; // agar bisa memakai Auth::user() di file ini
 
 // Pengunjung
 Route::get('/', [HomeController::class,'landing'])->name ('landing');
 
-//bawaan breeze
+// Pengarah setelah login/register: admin ke dashboard admin, member ke beranda member
 Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+if (Auth::user()->isAdmin()) {
+        return redirect()->route('admin.dashboard');
+    }
+return redirect()->route('user.beranda');
+})->middleware('auth')->name('dashboard');
+
+//bawaan breeze
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
