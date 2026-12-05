@@ -21,8 +21,12 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-//Admin
-Route::prefix('admin')->name('admin.')->group(function () {
+// member wajib login dan role member 
+Route::middleware(['auth', 'role:user'])->name('user.')->group(function () {
+    Route::get('/beranda', [HomeController::class, 'beranda'])->name('beranda');
+});
+//Admin wajib login dan role admin
+Route::prefix('admin')->name('admin.')->middleware(['auth','role:admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 });
 
