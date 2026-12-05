@@ -20,13 +20,20 @@ class KunjunganController extends Controller
     // Menampilkan form tambah
     public function create()
     {
-        // diisi nanti
+        $member = User::where('role', 'user')->orderBy('name')->get(); // daftar member untuk pilihan
+        $kunjungan = new Kunjungan(); // objek kosong, supaya _form bisa dipakai bersama create dan edit
+        return view('admin.kunjungan.create', compact('member', 'kunjungan'));
     }
 
-    // Menyimpan data baru
+    // Menyimpan data baru yang di input
     public function store(Request $request)
     {
-        // diisi nanti
+        $data = $this->validasi($request); // cek isian dulu, kalau salah otomatis kembali ke form
+
+        Kunjungan::create($data); // simpan ke tabel kunjungan
+
+        return redirect()->route('admin.kunjungan.index')
+            ->with('success', 'Data kunjungan berhasil ditambahkan.'); // pesan hijau di halaman daftar
     }
 
     // Menampilkan form ubah
@@ -45,5 +52,31 @@ class KunjunganController extends Controller
     public function destroy(Kunjungan $kunjungan)
     {
         // diisi nanti
+    }
+
+        // Aturan validasi, dipakai bersama oleh store() dan update()
+    private function validasi(Request $request): array
+    {
+        return $request->validate([
+            'user_id' => 'required|exists:users,id',
+            'tanggal' => 'required|date',
+            'layanan' => 'required|string|max:255',
+            'biaya' => 'required|integer|min:0',
+            'catatan' => 'nullable|string',
+        ], [
+            'required' => ':attribute wajib diisi.',
+            'string' => ':attribute harus berupa teks.',
+            'integer' => ':attribute harus berupa angka.',
+            'date' => ':attribute harus berupa tanggal.',
+            'max' => ':attribute melebihi batas yang diizinkan.',
+            'min' => ':attribute tidak boleh kurang dari 0.',
+            'exists' => 'Member yang dipilih tidak valid.',
+        ], [
+            'user_id' => 'Member',
+            'tanggal' => 'Tanggal',
+            'layanan' => 'Layanan',
+            'biaya' => 'Biaya',
+            'catatan' => 'Catatan',
+        ]);
     }
 }
