@@ -18,7 +18,7 @@ class RoleMiddleware
     public function handle(Request $request, Closure $next, string $role): Response
     {
         if ($request->user()->role !== $role){
-            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini '.$role.'.'); // role tidak cocok akan ditolak oleh 403
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman '.$role.'.'); // role tidak cocok akan ditolak oleh 403
         }
         return $next($request); // jika role cocok boleh masuk ke route
     }
