@@ -1,11 +1,29 @@
 <?php
 
+// bawaan breeze
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController; // agar HomeController bisa di pake di file ini 
-use App\Http\Controllers\Admin\DashboardController; // agar DashboardController bisa di pake di file ini
+// bukan bawaan 
+use App\Http\Controllers\Admin\DashboardController; // adar DashboardController bisa diakses di route web.php
+use App\Http\Controllers\HomeController; // agar HomeController bisa diakses di route web.php
 
-//juka membuka halaman depan, HomeController di perintahkan menjalankan method landing
-Route::get('/', [HomeController::class, 'landing'])->name ('landing');
+// Pengunjung
+Route::get('/', [HomeController::class,'landing'])->name ('landing');
 
-// jika membuka halaman /admin, DashboardController di perintahkan menjalankan method index
-Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+//bawaan breeze
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+//Admin
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+});
+
+require __DIR__.'/auth.php';
