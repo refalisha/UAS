@@ -19,8 +19,6 @@ return new class extends Migration
             $table->date('tanggal'); // tanggal rencana datang
             $table->string('layanan'); // layanan yang dipesan
             $table->text('catatan')->nullable(); // catatan dari member, boleh kosong
-            $table->enum('status', ['menunggu', 'dikonfirmasi']) // hanya 2 pilihan status
-                  ->default('menunggu'); // reservasi baru otomatis menunggu
             $table->timestamps();
         });
     }

@@ -44,7 +44,7 @@ class HomeController extends Controller
 
         $data['user_id'] = Auth::id(); // pemilik reservasi adalah member yang sedang login, bukan dari form
 
-        Reservasi::create($data); // status otomatis "menunggu" (dari default di migration)
+        Reservasi::create($data); // simpan ke tabel reservasi
 
         return redirect()->route('user.beranda')
             ->with('success', 'Reservasi terkirim. Sampai jumpa di bengkel.');
