@@ -25,7 +25,7 @@ class UserSeeder extends Seeder
         // akun user
         User::create([
             'name' => 'Marchel',
-            'email' => 'Marchel@gmail.com',
+            'email' => 'marchel@gmail.com',
             'password' => 'password',
             'role' => 'user',
         ]);
