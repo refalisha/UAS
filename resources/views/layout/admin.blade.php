@@ -23,7 +23,6 @@
                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
                                                 <li><span class="dropdown-item-text fw-bold">{{ Auth::user()->name }}</span></li>
                         <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profil</a></li>
-                        <li><a class="dropdown-item" href="{{ route('landing') }}">Lihat Website</a></li>
                         <li><hr class="dropdown-divider" /></li>
                         <li>
                              <!-- Logout wajib lewat form POST + csrf  -->
