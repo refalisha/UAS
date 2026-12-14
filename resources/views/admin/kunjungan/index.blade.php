@@ -1,8 +1,30 @@
-@extends('layout.admin')
-
-@section('title', 'Data Kunjungan')
+@extends('layout.landing4')
 
 @section('content')
+<section class="page-section">
+    <div class="container mt-5">
+        <h2 class="text-center text-uppercase text-secondary mb-4">Data Kunjungan</h2>
+
+        <!-- 2 kotak angka: jumlah member dan jumlah kunjungan -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card bg-primary text-white mb-4">
+                    <div class="card-body">
+                        <div class="small">Jumlah Member</div>
+                        <div class="fs-2 fw-bold">{{ $jumlahMember }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card bg-success text-white mb-4">
+                    <div class="card-body">
+                        <div class="small">Jumlah Kunjungan</div>
+                        <div class="fs-2 fw-bold">{{ $jumlahKunjungan }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     @include('admin._alert')
 
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
@@ -10,7 +32,7 @@
         <form action="{{ route('admin.kunjungan.index') }}" method="GET" class="d-flex gap-2">
             <input type="text" name="q" value="{{ request('q') }}"
                    class="form-control" placeholder="Cari nama member...">
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn btn-primary text-nowrap">
                 <i class="fas fa-search"></i> Cari
             </button>
         </form>
@@ -82,4 +104,7 @@
             </div>
         </div>
     </div>
+    </div>
+    </div>
+</section>
 @endsection

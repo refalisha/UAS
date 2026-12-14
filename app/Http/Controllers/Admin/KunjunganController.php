@@ -21,7 +21,11 @@ class KunjunganController extends Controller
             ->paginate(5) // 5 data per halaman
             ->withQueryString(); // kata cari tetap terbawa saat pindah halaman
 
-        return view('admin.kunjungan.index', compact('kunjungan'));
+        $jumlahMember    = User::where('role', 'user')->count(); // banyaknya akun member (admin tidak dihitung)
+        $jumlahKunjungan = Kunjungan::count(); // banyaknya catatan servis
+
+        return view('admin.kunjungan.index', compact('kunjungan', 'jumlahMember', 'jumlahKunjungan'));
+
     }
     // Menampilkan form tambah
     public function create()
