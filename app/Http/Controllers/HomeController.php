@@ -11,7 +11,7 @@ class HomeController extends Controller
     // menampilkan halaman landing page untuk pengunjung
     public function landing2() 
     {
-        return view('landing3'); // perintah untuk membuka resources/views/landing.blade.php 
+        return view('landing3'); // perintah untuk membuka resources/views/landing3.blade.php 
     }
 
     //menampilkan halaman beranda untuk member

@@ -11,7 +11,7 @@ use App\Http\Controllers\Admin\KunjunganController; // agar KunjunganController 
 use App\Http\Controllers\Admin\ReservasiController; // agar ReservasiController bisa diakses di web.php
 
 // Pengunjung
-Route::get('/', [HomeController::class,'landing2'])->name ('landing');
+Route::get('/', [HomeController::class,'landing2'])->name ('landing1');
 
 // Pengarah setelah login/register: admin ke dashboard admin, member ke beranda member
 Route::get('/dashboard', function () {
