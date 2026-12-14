@@ -1,4 +1,4 @@
-@extends('layout.landing')
+@extends('layout.landing4')
 
 @section('content')
     <section class="page-section">

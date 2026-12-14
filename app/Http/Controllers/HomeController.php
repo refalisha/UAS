@@ -9,9 +9,9 @@ use App\Models\Reservasi; // agar bisa menyimpan data reservasi
 class HomeController extends Controller
 {
     // menampilkan halaman landing page untuk pengunjung
-    public function landing() 
+    public function landing2() 
     {
-        return view('landing'); // perintah untuk membuka resources/views/landing.blade.php 
+        return view('landing3'); // perintah untuk membuka resources/views/landing.blade.php 
     }
 
     //menampilkan halaman beranda untuk member
