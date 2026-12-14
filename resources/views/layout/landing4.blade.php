@@ -62,26 +62,17 @@
                     <!-- Footer Location-->
                     <div class="col-lg-4 mb-5 mb-lg-0">
                         <h4 class="text-uppercase mb-4">Lokasi</h4>
-                        <p class="lead mb-0">
-                            Jl. sukapura 
-                            <br />
-                            Bandung
-                        </p>
+                        <p class="lead mb-0"> Jl. sukapura <br /> Bandung </p>
                     </div>
                     <!-- Footer jam buka-->
                     <div class="col-lg-4 mb-5 mb-lg-0">
                         <h4 class="text-uppercase mb-4">Jam Operasional</h4>
-                        <p class="lead mb-0"> Senin - Sabtu
-                            <br />
-                            08.00 - 17.00
-                        </p>
+                        <p class="lead mb-0"> Senin - Sabtu <br /> 08.00 - 17.00 </p>
                     </div>
                     <!-- Footer About Text-->
                     <div class="col-lg-4">
-                        <h4 class="text-uppercase mb-4">Tentang Kami</h4>
-                        <p class="lead mb-0">
-                            Website Riwayat Perbaikan Mobil & Reservasi.
-                        </p>
+                        <h4 class="text-uppercase mb-4">contact person</h4>
+                        <p class="lead mb-0"> 0822 1234 5678 </p>
                     </div>
                 </div>
             </div>

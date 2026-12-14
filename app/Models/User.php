@@ -54,12 +54,6 @@ public function kunjungan()
     return $this->hasMany(Kunjungan::class);
 }
 
-// Satu user punya banyak reservasi
-public function reservasi()
-{
-    return $this->hasMany(Reservasi::class);
-}
-
 //mengecek apa user ini admin
 public function isAdmin():bool
 {

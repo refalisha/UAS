@@ -11,10 +11,6 @@
                                 <div class="sb-nav-link-icon"><i class="fas fa-car"></i></div>
                                 Data Kunjungan
                             </a>
-                             <a class="nav-link {{ request()->routeIs('admin.reservasi.*') ? 'active' : '' }}" href="{{ route('admin.reservasi.index')}}">
-                                <div class="sb-nav-link-icon"><i class="fas fa-calendar-check"></i></div>
-                                Data Reservasi
-                            </a>
                         </div>
                     </div>
                     <div class="sb-sidenav-footer">
